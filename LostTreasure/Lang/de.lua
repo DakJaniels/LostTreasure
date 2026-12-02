@@ -1,33 +1,57 @@
-ZO_CreateStringId ("LTS_TREASURE_ON_MAP","Schatzkarten auf Karte")
-ZO_CreateStringId ("LTS_TREASURE_ON_MAP_TOOLTIP","Zeigt die Position der Schatzkarten auf der Karte an.")
-ZO_CreateStringId ("LTS_TREASURE_ON_COMPASS","Schatzkarten in Kompass")
-ZO_CreateStringId ("LTS_TREASURE_ON_COMPASS_TOOLTIP","Zeigt die Position der Schatzkarten im Kompass an.")
-ZO_CreateStringId ("LTS_TREASURE_ICON","Schatzkarten Symbol")
-ZO_CreateStringId ("LTS_TREASURE_ICON_TOOLTIP","W‰hle das gew¸nschte Symbol f¸r die Schatzkarten.")
-ZO_CreateStringId ("LTS_TREASURE_MARK_WHICH","Schatzkarten Markierung")
-ZO_CreateStringId ("LTS_TREASURE_MARK_WHICH_TOOLTIP","Wann sollen die Positionen der Schatzkarte auf der Karte angezeigt werden?")
+local function SafeStrings(strings)
+	for stringId, stringValue in pairs(strings) do
+		SafeAddString(_G[stringId], stringValue, 0)
+	end
+	ZO_ClearTable(strings)
+end
 
-ZO_CreateStringId ("LTS_SURVEYS_ON_MAP","Handwerksgutachten auf Karte")
-ZO_CreateStringId ("LTS_SURVEYS_ON_MAP_TOOLTIP","Zeigt die Position der Handwerksgutachten auf der Karte an.")
-ZO_CreateStringId ("LTS_SURVEYS_ON_COMPASS","Handwerksgutachten im Kompass")
-ZO_CreateStringId ("LTS_SURVEYS_ON_COMPASS_TOOLTIP","Zeigt die Position der Handwerksgutachten im Kompass an.")
-ZO_CreateStringId ("LTS_SURVEYS_ICON","Handwerksgutachten Symbol")
-ZO_CreateStringId ("LTS_SURVEYS_ICON_TOOLTIP","W‰hle das gew¸nschte Symbol f¸r die Handwerksgutachten.")
-ZO_CreateStringId ("LTS_SURVEYS_MARK_WHICH","Handwerksgutachten Markierung")
-ZO_CreateStringId ("LTS_SURVEYS_MARK_WHICH_TOOLTIP","Wann sollen die Positionen der Handwerksgutachten auf der Karte angezeigt werden?")
+local strings = {
+	--SI_LOST_TREASURE_TREASURE_MAPS = "Schatzkarten",							--changed to official translations > less work when a new language will be added to the game
+	--SI_LOST_TREASURE_SURVEY_REPORTS = "Fundberichte",							--changed to official translations > less work when a new language will be added to the game
+	--SI_LOST_TREASURE_CLUES = "Ruhm-Hinweise",									--changed to official translations > less work when a new language will be added to the game
 
-ZO_CreateStringId ("LTS_PIN_SIZE","Symbolgrˆsse")
-ZO_CreateStringId ("LTS_PIN_SIZE_TOOLTIP","Grˆsse der Symbole auf der Karte")
+	--SI_LOST_TREASURE_COMPARE_TREASURE = "schatzkarte:",						--changed to official translations > less work when a new language will be added to the game
+	--SI_LOST_TREASURE_COMPARE_SURVEY = "fundberichte:",						--changed to official translations > less work when a new language will be added to the game
 
-ZO_CreateStringId ("LTS_PIN_LEVEL","Pin Map Level")
-ZO_CreateStringId ("LTS_PIN_LEVEL_TOOLTIP","Higher level draws pin over lower level pins. Increase if pin is obscured by other pins.")
+	--SI_LOST_TREASURE_SHOW_ON_MAP = "Auf Karte anzeigen",						--changed to official translations > less work when a new language will be added to the game
+	SI_LOST_TREASURE_SHOW_ON_MAP_TT = "Zeigt die Symbole auf der Karte an.",
+	SI_LOST_TREASURE_SHOW_ON_COMPASS = "Im Kompass anzeigen",
+	SI_LOST_TREASURE_SHOW_ON_COMPASS_TT = "Zeigt die Symbole im Kompass an.",
+	--SI_LOST_TREASURE_PIN_ICON = "Symbol",										--changed to official translations > less work when a new language will be added to the game
+	SI_LOST_TREASURE_PIN_ICON_TT = "W√§hlt Euer gew√ºnschtes Symbol aus.",
+	SI_LOST_TREASURE_PIN_SIZE = "Symbolgr√∂sse",
+	SI_LOST_TREASURE_PIN_SIZE_TT = "W√§hlt die Symbolgr√∂sse aus, welche auf der Karte angezeigt werden.",
+	SI_LOST_TREASURE_MARK_OPTION = "Markierungsoptionen",
+	SI_LOST_TREASURE_MARK_OPTION_TT = "Legt fest, wann ein Symbol auf der Karte und dem Kompass sichtbar sein soll.",
+	SI_LOST_TREASURE_MARK_OPTION1_TT = "Zeigt ein Symbol erst nach dem √ñffnen einer Schatzkarte oder einem Fundbericht an.",
+	SI_LOST_TREASURE_MARK_OPTION2_TT = "Zeigt nur Symbole von Schatzkarten oder Fundberichte an, welche sich in Eurem Inventar befinden.",
+	SI_LOST_TREASURE_MARK_OPTION3_TT = "Zeigt alle Symbole an, unabh√§ngig davon, ob sich diese in Eurem Inventar befinden.",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION1 = "beim Benutzen",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION2 = "alle im Inventar",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION3 = "alle Standorte",
+	SI_LOST_TREASURE_PIN_LEVEL = "Kartenebene",
+	SI_LOST_TREASURE_PIN_LEVEL_TT = "Je gr√∂sser die Zahl, desto h√∂her die Ebene. Je h√∂her eine Ebene ist, desto mehr andere Kartensymbole werden √ºberdeckt.",
+	SI_LOST_TREASURE_MARKER_DELAY = "Verbergen verz√∂gern",
 
-ZO_CreateStringId ("LTS_SHOW_MINIMAP","Zeige kleine Schatzkarte")
-ZO_CreateStringId ("LTS_SHOW_MINIMAP_TOOLTIP","Zeigt eine kleine Schatzkarte auf deinem Bildschirm, wenn du eine Schatzkarte aus deinem Inventar ˆffnest.")
+	SI_LOST_TREASURE_SHOW_MINIMAP_HEADER = "Kleine Karte",
+	SI_LOST_TREASURE_SHOW_MINIMAP = "Kleine Karte anzeigen",
+	SI_LOST_TREASURE_SHOW_MINIMAP_TT = "Zeigt Euch eine kleine Karte an, nachdem Ihr eine Schatzkarte oder einen Fundbericht ge√∂ffnet habt.",
+	SI_LOST_TREASURE_SHOW_MINIMAP_SIZE = "Kartengr√∂sse",
+	SI_LOST_TREASURE_SHOW_MINIMAP_DELAY = "Verbergen verz√∂gern",
+	SI_LOST_TREASURE_SHOW_MINIMAP_DELAY_TT = "Verz√∂gerung (in Sekunden) vor dem Ausblenden der kleinen Karte, nachdem Ihr den Schatz oder Fund aufgenommen habt.",
 
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION1","Markiere bei Benutzung")
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION2","Markiere alle im Inventar")
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION3","Markiere alle Standorte")
+	SI_LOST_TREASURE_NOTIFICATION_MESSAGE = "Es wurden neue unbekannte Daten gefunden.",
+	SI_LOST_TREASURE_NOTIFICATION_NOTE = "Teilt Eure Daten mit uns. Um einen Bericht einzureichen ben√∂tigt Ihr ein ESOUI.com-Konto. Ihr m√ºsst Euch zuerst einloggen, bevor Ihr auf Akzeptieren klickt!",
 
-ZO_CreateStringId ("LTS_MARKER_DELAY","BETA: Verzˆgerung zur Lˆschung der Markierung")
-ZO_CreateStringId ("LTS_MARKER_DELAY_TOOLTIP","Hier kannst du Verzˆgerung in Sekunden einstellen, bevor eine Markierung gelˆscht wird. Diese Einstellung funktioniert nur, wenn du oben \'Markiere alle im Inventar\' ausgew‰hlt hast.")
+	SI_LOST_TREASURE_DEBUG = "Debug aktivieren",
+	SI_LOST_TREASURE_DEBUG_TT = "Aktiviert die Debug-Funktion, um potenzielle Probleme von dieser Erweiterung zu finden. Diese Einstellung wird nach dem Ausloggen zur√ºckgesetzt.",
+}
+
+SafeStrings(strings)
+
+-- we have to generate this later, because the options have to be defined first
+strings = {
+	SI_LOST_TREASURE_MARKER_DELAY_TT = zo_strformat("Wenn die Markierungsoption <<1>> oder <<2>> ausgew√§hlt ist, k√∂nnt Ihr hier die Verz√∂gerung (in Sekunden) einstellen, bevor das Karten-/Kompasssymbol verschwindet. Dies funktioniert jedoch nicht mit Markierungsoption <<3>> oder wenn ihr die Weltkarte √∂ffnet, da dann alle Kartensymbole sofort aktualisiert werden.", ZO_SELECTED_TEXT:Colorize(GetString(SI_LOST_TREASURE_MARK_MAP_MENU_OPTION1)), ZO_SELECTED_TEXT:Colorize(GetString(SI_LOST_TREASURE_MARK_MAP_MENU_OPTION2)), ZO_SELECTED_TEXT:Colorize(GetString(SI_LOST_TREASURE_MARK_MAP_MENU_OPTION3))),
+}
+
+SafeStrings(strings)

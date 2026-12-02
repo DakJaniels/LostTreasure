@@ -52,14 +52,14 @@ LostTreasure.APIVersion = GetAPIVersion()
 LostTreasure.internal = { }
 
 local function GetAddOnInfos()
-	local addOnManager = GetAddOnManager()
-	local name, author
-	for i = 1, addOnManager:GetNumAddOns() do
-		name, _, author = addOnManager:GetAddOnInfo(i)
-		if name == LostTreasure.addOnName then
-			return author, addOnManager:GetAddOnVersion(i)
-		end
-	end
+    local addOnManager = GetAddOnManager()
+    local name, _, author
+    for i = 1, addOnManager:GetNumAddOns() do
+        name, _, author = addOnManager:GetAddOnInfo(i)
+        if name == LostTreasure.addOnName then
+            return author, addOnManager:GetAddOnVersion(i)
+        end
+    end
 end
 LostTreasure.author, LostTreasure.version = GetAddOnInfos()
 

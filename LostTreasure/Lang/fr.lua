@@ -1,33 +1,53 @@
-ZO_CreateStringId ("LTS_TREASURE_ON_MAP","Afficher les trésors sur la carte")
-ZO_CreateStringId ("LTS_TREASURE_ON_MAP_TOOLTIP","Affiche la position des trésors sur la carte du monde.")
-ZO_CreateStringId ("LTS_TREASURE_ON_COMPASS","Afficher les trésors dans la boussole")
-ZO_CreateStringId ("LTS_TREASURE_ON_COMPASS_TOOLTIP","Affiche la position des trésors dans la boussole.")
-ZO_CreateStringId ("LTS_TREASURE_ICON","Apparence des marqueurs de trésor")
-ZO_CreateStringId ("LTS_TREASURE_ICON_TOOLTIP","Détermine l'apparence des marqueurs de trésors.")
-ZO_CreateStringId ("LTS_TREASURE_MARK_WHICH","Affichage des marqueurs de trésor")
-ZO_CreateStringId ("LTS_TREASURE_MARK_WHICH_TOOLTIP","Détermine si tous les marqueurs de trésors sont affichés sur la carte ou seuls ceux dont la carte est possédé.")
+local function SafeStrings(strings)
+	for stringId, stringValue in pairs(strings) do
+		SafeAddString(_G[stringId], stringValue, 0)
+	end
+	ZO_ClearTable(strings)
+end
 
-ZO_CreateStringId ("LTS_SURVEYS_ON_MAP","Afficher les repérages d'artisanat sur la carte")
-ZO_CreateStringId ("LTS_SURVEYS_ON_MAP_TOOLTIP","Affiche la position des repérages d'artisanat sur la carte du monde.")
-ZO_CreateStringId ("LTS_SURVEYS_ON_COMPASS","Afficher les repérages d'artisanat dans la boussole")
-ZO_CreateStringId ("LTS_SURVEYS_ON_COMPASS_TOOLTIP","Affiche la position des repérages d'artisanat dans la boussole.")
-ZO_CreateStringId ("LTS_SURVEYS_ICON","Apparence des marqueurs de repérage")
-ZO_CreateStringId ("LTS_SURVEYS_ICON_TOOLTIP","Détermine l'apparence des marqueurs de repérage d'artisanat.")
-ZO_CreateStringId ("LTS_SURVEYS_MARK_WHICH","Affichage des marqueurs de repérage")
-ZO_CreateStringId ("LTS_SURVEYS_MARK_WHICH_TOOLTIP","Détermine si tous les marqueurs de repérage d'artisanat sont affichés sur la carte ou seuls ceux dont le repérage est possédé.")
+local strings = {
+	--SI_LOST_TREASURE_TREASURE_MAPS = "Cartes au trÃ©sor",
+	--SI_LOST_TREASURE_SURVEY_REPORTS = "RepÃ©rages",
 
-ZO_CreateStringId ("LTS_PIN_SIZE","Taille des marqueurs")
-ZO_CreateStringId ("LTS_PIN_SIZE_TOOLTIP","Détermine la taille des marqueurs.")
+	--SI_LOST_TREASURE_COMPARE_TREASURE = "carte au trÃ©sor",
+	--SI_LOST_TREASURE_COMPARE_SURVEY = "repÃ©rages",
 
-ZO_CreateStringId ("LTS_PIN_LEVEL","Niveau des marqueurs")
-ZO_CreateStringId ("LTS_PIN_LEVEL_TOOLTIP","Un niveau plus élevé positionne le marqueur au-dessus des autres. Augmenter cette valeur si le marqueur est caché par un autre.")
+	--SI_LOST_TREASURE_SHOW_ON_MAP = "Affichage de la carte",
+	SI_LOST_TREASURE_SHOW_ON_MAP_TT = "Afficher les marqueurs sur la carte.",
+	SI_LOST_TREASURE_SHOW_ON_COMPASS = "Affichage de la boussole",
+	SI_LOST_TREASURE_SHOW_ON_COMPASS_TT = "Afficher les marqueurs sur la boussole.",
+	--SI_LOST_TREASURE_PIN_ICON = "Symbole",
+	SI_LOST_TREASURE_PIN_ICON_TT = "Choisissez le symbole Ã  utiliser pour les marqueurs.",
+	SI_LOST_TREASURE_PIN_SIZE = "Taille",
+	SI_LOST_TREASURE_PIN_SIZE_TT = "Choisissez la taille de marqueur sur la carte.",
+	SI_LOST_TREASURE_MARK_OPTION = "Options des marqueurs",
+	SI_LOST_TREASURE_MARK_OPTION_TT = "DÃ©terminer quand afficher les marqueurs sur la carte et la boussole.",
+	SI_LOST_TREASURE_MARK_OPTION1_TT = "Afficher les marqueurs uniquement aprÃ¨s avoir ouvert une carte au trÃ©sor ou un repÃ©rage.",
+	SI_LOST_TREASURE_MARK_OPTION2_TT = "Afficher les marqueurs des cartes au trÃ©sor et des repÃ©rages qui se trouvent dans votre inventaire.",
+	SI_LOST_TREASURE_MARK_OPTION3_TT = "Afficher tout les marqueurs sans tenir compte de votre inventaire.",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION1 = "Ã  l'utilisation",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION2 = "Carte dans l'inventaire",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION3 = "Tous",
+	SI_LOST_TREASURE_PIN_LEVEL = "Niveau des marqueurs",
+	SI_LOST_TREASURE_PIN_LEVEL_TT = "Un niveau supÃ©rieur positionne le marqueur au-dessus des autres. Augmenter cette valeur si le marqueur est cachÃ© par un autre.",
+	SI_LOST_TREASURE_MARKER_DELAY = "DÃ©lai de masquage",
 
-ZO_CreateStringId ("LTS_SHOW_MINIMAP","Afficher la mini-carte au trésor")
-ZO_CreateStringId ("LTS_SHOW_MINIMAP_TOOLTIP","Affiche une mini-carte lorsque une carte est utilisée depuis l'inventaire.")
+	SI_LOST_TREASURE_SHOW_MINIMAP_HEADER = "Mini-Carte",
+	SI_LOST_TREASURE_SHOW_MINIMAP = "Afficher la mini-carte",
+	SI_LOST_TREASURE_SHOW_MINIMAP_TT = "Affiche une mini-carte lorsque une carte est utilisÃ©e depuis l'inventaire.",
+	SI_LOST_TREASURE_SHOW_MINIMAP_SIZE = "Taille de la carte",
+	SI_LOST_TREASURE_SHOW_MINIMAP_DELAY = "DÃ©lai de masquage",
+	SI_LOST_TREASURE_SHOW_MINIMAP_DELAY_TT = "DÃ©lai (en secondes) aprÃ¨s lequel masquer la mini-Carte une fois le trÃ©sor ou le repÃ©rage rÃ©cupÃ©rÃ©.",
 
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION1","Utilisé")
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION2","Dans l'inventaire")
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION3","Tous")
+	SI_LOST_TREASURE_NOTIFICATION_MESSAGE = "De nouvelles donnÃ©es ont Ã©tÃ© trouvÃ©es.",
+	SI_LOST_TREASURE_NOTIFICATION_NOTE = "SVP partagez les nouvelles donnÃ©es de repÃ©rages et cartes aux trÃ©sor en acceptant cette notification. Vous devez avoir un compte ESOUI pour remplir ce rapport de bug.",
+}
 
-ZO_CreateStringId ("LTS_MARKER_DELAY","BETA : Délai d'effacement des marqueurs")
-ZO_CreateStringId ("LTS_MARKER_DELAY_TOOLTIP","Ajoute un délai avant d'effacer un emplacement marqué sur la carte. Fonctionne seulement en conjonction avec 'Utilisé' et 'Dans l'inventaire'. Cela ne fonctionne pas lors de l'ouverture de la carte car tous les marqueurs sont actualisés.")
+SafeStrings(strings)
+
+-- we have to generate this later, because the options have to be defined first
+strings = {
+	SI_LOST_TREASURE_MARKER_DELAY_TT = zo_strformat("Ajoute un dÃ©lai avant d'effacer un emplacement marquÃ© sur la carte. Marche seulement avec <<1>> ou <<2>>. Cette option ne fonctionne pas si vous avez sÃ©lectionnÃ© l'option <<3>> ou ouvert la carte.", ZO_SELECTED_TEXT:Colorize(GetString(SI_LOST_TREASURE_MARK_MAP_MENU_OPTION1)), ZO_SELECTED_TEXT:Colorize(GetString(SI_LOST_TREASURE_MARK_MAP_MENU_OPTION2)), ZO_SELECTED_TEXT:Colorize(GetString(SI_LOST_TREASURE_MARK_MAP_MENU_OPTION3))),
+}
+
+SafeStrings(strings)

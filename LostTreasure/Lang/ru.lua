@@ -1,33 +1,55 @@
-﻿ZO_CreateStringId ("LTS_TREASURE_ON_MAP","Показывать сокровища на карте")
-ZO_CreateStringId ("LTS_TREASURE_ON_MAP_TOOLTIP","Показывать месторасположение карты сокровищ на карте игрока?")
-ZO_CreateStringId ("LTS_TREASURE_ON_COMPASS","Показывать сокровища на компасе")
-ZO_CreateStringId ("LTS_TREASURE_ON_COMPASS_TOOLTIP","Показывать месторасположение карты сокровищ на компасе?")
-ZO_CreateStringId ("LTS_TREASURE_ICON","Иконка маркера")
-ZO_CreateStringId ("LTS_TREASURE_ICON_TOOLTIP","Какой маркер использовать для месторасположения карты сокровищ")
-ZO_CreateStringId ("LTS_TREASURE_MARK_WHICH","Отмечать карты сокровищ")
-ZO_CreateStringId ("LTS_TREASURE_MARK_WHICH_TOOLTIP","Когда отмечать месторасположение карт сокровищ на карте игрока")
+-- Russian Localization by KL1SK
 
-ZO_CreateStringId ("LTS_SURVEYS_ON_MAP","Показывать ремесл. исслед. на карте")
-ZO_CreateStringId ("LTS_SURVEYS_ON_MAP_TOOLTIP","Показывать ремесленные исследования на карте игрока?")
-ZO_CreateStringId ("LTS_SURVEYS_ON_COMPASS","Показывать ремесл. исслед. на компасе")
-ZO_CreateStringId ("LTS_SURVEYS_ON_COMPASS_TOOLTIP","Показывать ремесленные исследования на компасе?")
-ZO_CreateStringId ("LTS_SURVEYS_ICON","Иконка маркера исследований")
-ZO_CreateStringId ("LTS_SURVEYS_ICON_TOOLTIP","Какой маркер использовать для месторасположения исследований")
-ZO_CreateStringId ("LTS_SURVEYS_MARK_WHICH","Отмечать исследования")
-ZO_CreateStringId ("LTS_SURVEYS_MARK_WHICH_TOOLTIP","Когда отмечать месторасположение исследований на карте игрока")
+local function SafeStrings(strings)
+	for stringId, stringValue in pairs(strings) do
+		SafeAddString(_G[stringId], stringValue, 0)
+	end
+	ZO_ClearTable(strings)
+end
 
-ZO_CreateStringId ("LTS_PIN_SIZE","Размер иконки маркера")
-ZO_CreateStringId ("LTS_PIN_SIZE_TOOLTIP","Размер маркера")
+local strings = {
+	--SI_LOST_TREASURE_TREASURE_MAPS = "Карты Cокровищ",
+	--SI_LOST_TREASURE_SURVEY_REPORTS = "Отчеты об исследованиях",
 
-ZO_CreateStringId ("LTS_PIN_LEVEL","Уровень маркера")
-ZO_CreateStringId ("LTS_PIN_LEVEL_TOOLTIP","Увеличте, если маркер закрыт другими буквами.")
+	--SI_LOST_TREASURE_COMPARE_TREASURE = "Карта сокровищ",
+	--SI_LOST_TREASURE_COMPARE_SURVEY = "Исследование",
 
-ZO_CreateStringId ("LTS_SHOW_MINIMAP","Показывать миниатюрную карту")
-ZO_CreateStringId ("LTS_SHOW_MINIMAP_TOOLTIP","Показывать миниатюрную карту сокровищ при использования карты через инвентарь?")
+	--SI_LOST_TREASURE_SHOW_ON_MAP = "Показать на карте",
+	SI_LOST_TREASURE_SHOW_ON_MAP_TT = "Показать метки на карте.",
+	SI_LOST_TREASURE_SHOW_ON_COMPASS = "Показать на компасе",
+	SI_LOST_TREASURE_SHOW_ON_COMPASS_TT = "Показать метки на компасе.",
+	--SI_LOST_TREASURE_PIN_ICON = "Иконка",
+	SI_LOST_TREASURE_PIN_ICON_TT = "Выберите нужный символ.",
+	SI_LOST_TREASURE_PIN_SIZE = "Размер",
+	SI_LOST_TREASURE_PIN_SIZE_TT = "Выберите размер метки на карте.",
+	SI_LOST_TREASURE_MARK_OPTION = "Параметры метки",
+	SI_LOST_TREASURE_MARK_OPTION_TT = "Определяет, когда метка должен быть видна на карте и на компасе.",
+	SI_LOST_TREASURE_MARK_OPTION1_TT = "Отображает метку только после открытия карты сокровищ или отчета об исследовании.",
+	SI_LOST_TREASURE_MARK_OPTION2_TT = "Показать метки карт сокровищ и отчетов об исследованиях, которые находятся в вашем инвентаре.",
+	SI_LOST_TREASURE_MARK_OPTION3_TT = "Показать все метки независимо от того, есть ли они в вашем инвентаре.",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION1 = "на использование",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION2 = "все в инвентаре",
+	SI_LOST_TREASURE_MARK_MAP_MENU_OPTION3 = "все локации",
+	SI_LOST_TREASURE_PIN_LEVEL = "Уровень на карте",
+	SI_LOST_TREASURE_PIN_LEVEL_TT = "Увеличение уровеня отображения метки. Увеличьте это значение, если метка скрыта другими метками.",
+	SI_LOST_TREASURE_MARKER_DELAY = "Задержка",
 
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION1","Отмечать по применению")
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION2","Отмечать все в инвентаре")
-ZO_CreateStringId ("LTS_MARK_MAP_MENU_OPTION3","Отмечать все расположения")
+	SI_LOST_TREASURE_SHOW_MINIMAP_HEADER = "Мини-карта",
+	SI_LOST_TREASURE_SHOW_MINIMAP = "Показать мини-карту",
+	SI_LOST_TREASURE_SHOW_MINIMAP_TT = "Покажите мини-карту после использования карты сокровищ или отчета об исследовании.",
+	SI_LOST_TREASURE_SHOW_MINIMAP_SIZE = "Размер мини-карты",
+	SI_LOST_TREASURE_SHOW_MINIMAP_DELAY = "Задержка",
+	SI_LOST_TREASURE_SHOW_MINIMAP_DELAY_TT = "Задержка (в секундах) перед тем, как спрятать мини-карту после того, как вы собрали сокровище или исследование.",
 
-ZO_CreateStringId ("LTS_MARKER_DELAY","BETA: Задержка удаления маркера")
-ZO_CreateStringId ("LTS_MARKER_DELAY_TOOLTIP","Добавляет задержку перед удалением помеченных расположений на карте. Работает только вместе с «Отметить по применению» или «Отметить все в инвентаре». Это не работает, когда вы открываете карту, так как в этом случае обновляются маркеры.")
+	-- SI_LOST_TREASURE_NOTIFICATION_MESSAGE = "Новые неизвестные данные были найдены.", -- not supported
+	-- SI_LOST_TREASURE_NOTIFICATION_NOTE = "", -- not supported
+}
+
+SafeStrings(strings)
+
+-- we have to generate this later, because the options have to be defined first
+strings = {
+	SI_LOST_TREASURE_MARKER_DELAY_TT = zo_strformat("Добавляет задержку перед удалением метки на карте. Работает только в сочетании с <<1>> или <<2>>. Это не будет работать, если вы выбрали опцию <<3>> или откроете карту, поскольку она обновит все метки.", ZO_SELECTED_TEXT:Colorize(GetString(SI_LOST_TREASURE_MARK_MAP_MENU_OPTION1)), ZO_SELECTED_TEXT:Colorize(GetString(SI_LOST_TREASURE_MARK_MAP_MENU_OPTION2))),
+}
+
+SafeStrings(strings)
