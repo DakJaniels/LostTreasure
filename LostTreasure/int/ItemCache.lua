@@ -21,6 +21,29 @@ local function IsTreasureOrSurveyItem(bagId, slotIndex)
 	return utilities:IsTreasureOrSurveyItemType(specializedItemType)
 end
 
+local function GetPinTypeFromSpecializedItemType(specializedItemType)
+	if not utilities:IsTreasureOrSurveyItemType(specializedItemType) then
+		return nil
+	end
+
+	for pinType, pinData in pairs(LOST_TREASURE_PIN_TYPE_DATA) do
+		if pinData.specializedItemType == specializedItemType then
+			return pinType
+		end
+	end
+
+	return nil
+end
+
+local function QueuePinTypeRefresh(pinType, interactionType)
+	if not pinType then
+		return
+	end
+
+	-- LostTreasure.lua loads after this file. The callback runs later, so the method exists.
+	LostTreasure:ProzessQueue(pinType, function() LostTreasure:RefreshPinTypePins(pinType) end, interactionType)
+end
+
 function itemCache:Initialize()
     self.uniqueIdList = { }
     self.itemIdList = { }
@@ -29,15 +52,28 @@ function itemCache:Initialize()
     SHARED_INVENTORY:RegisterCallback("SlotAdded", function(...) self:SlotAdded(...) end)
     SHARED_INVENTORY:RegisterCallback("SlotRemoved", function(...) self:SlotRemoved(...) end)
 
-    -- remove this when the issue with the EVENT_INVENTORY_SINGLE_SLOT_UPDATE is fixed. this is only a temporary fix to make sure that the masterList is updated after using a treasure map and the pin gets removed.
-    -- fix added: March 14th 2026
-    EVENT_MANAGER:RegisterForEvent("LostTreasure_TemporaryFix", EVENT_INVENTORY_SINGLE_SLOT_UPDATE, function(_, bagId, slotIndex)
+    -- previousSlotData is the slot from before this update. GetItemType only sees what is there now.
+    -- Rebuild when a treasure map, survey report, or tribute clue was added or removed.
+    -- SharedInventory.lua fires this from OnInventorySlotUpdated with the copy from GetPreviousSlotDataInternal.
+    SHARED_INVENTORY:RegisterCallback("SingleSlotInventoryUpdate", function(bagId, slotIndex, previousSlotData)
         if bagId ~= BAG_BACKPACK then
             return
         end
 
+        local previousSpecializedItemType = previousSlotData and previousSlotData.specializedItemType
+        local currentSpecializedItemType = select(2, GetItemType(bagId, slotIndex))
+        local previousPinType = GetPinTypeFromSpecializedItemType(previousSpecializedItemType)
+        local currentPinType = GetPinTypeFromSpecializedItemType(currentSpecializedItemType)
+        if not previousPinType and not currentPinType then
+            return
+        end
+
+        local interactionType = GetInteractionType()
         itemCache:BuildMasterLists()
-        LostTreasure:ProzessQueue(LOST_TREASURE_PIN_TYPE_TREASURE, function() LostTreasure:RefreshPinTypePins(LOST_TREASURE_PIN_TYPE_TREASURE) end, "EVENT_INVENTORY_SINGLE_SLOT_UPDATE")
+        QueuePinTypeRefresh(previousPinType, interactionType)
+        if currentPinType ~= previousPinType then
+            QueuePinTypeRefresh(currentPinType, interactionType)
+        end
     end)
 
     logger:Debug("initialized")
@@ -160,7 +196,7 @@ do
 
 					if mining:IsActive() then
 						local sceneName = SCENE_MANAGER:GetCurrentSceneName()
-						logger:Debug("%s removed from backpack. interactionType %d, sceneName: %s, specializedItemType: %d, itemId: %d", oldSlotData.name, interactionType, sceneName, specializedItemType, itemId)
+						logger:Debug("%s removed from backpack. interactionType %s, sceneName: %s, specializedItemType: %d, itemId: %d", oldSlotData.name, utilities:GetInteractionTypeName(interactionType), sceneName, specializedItemType, itemId)
 
 						LostTreasure:RequestReport(pinType, interactionType, itemData.itemId, oldSlotData.name, itemData.itemLink, sceneName)
 					else
