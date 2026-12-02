@@ -105,7 +105,16 @@ function LostTreasure:OnEventShowBook(title, body, medium, showTitle, bookId)
 			end
 		end
 	end
-	logger:Info("Book opened. bookId: %s, title: %s, isCollected: %s", bookId, title, tostring(itemId ~= nil))
+
+	local categoryIndex, collectionIndex, bookIndex = GetLoreBookIndicesFromBookId(bookId)
+	local isCollected
+	if categoryIndex and collectionIndex and bookIndex then
+		local _, _, known = GetLoreBookInfo(categoryIndex, collectionIndex, bookIndex)
+		isCollected = known
+	end
+	local collectedLog = isCollected ~= nil and tostring(isCollected) or "n/a"
+
+	logger:Info("Book opened. bookId: %s, title: %s, isCollected: %s", bookId, title, collectedLog)
 end
 
 function LostTreasure:OnPlayerActivated()
@@ -167,7 +176,7 @@ do
 			local zoneName = zo_strformat(SI_ITEM_FORMAT_STR_TEXT1_TEXT2, zone, subZone)
 			local texture = settings:GetSettingsFromPinType(pinType, "texture")
 
-			logger:Info("new pin location at %.4f x %.4f, zone: %s, mapId: %d, itemId: %d, itemName: %s, treasureMapTexture: %s, interactionType: %d, sceneName: %s, itemLink: %s, bookId: %d, texture: %s", x, y, zoneName, mapId, itemId, itemName, self.lastOpenedTreasureMap, interactionType, sceneName, itemLink, self.lastOpenedBookId, texture)
+			logger:Info("new pin location at %.4f x %.4f, zone: %s, mapId: %d, itemId: %d, itemName: %s, treasureMapTexture: %s, interactionType: %s, sceneName: %s, itemLink: %s, bookId: %d, texture: %s", x, y, zoneName, mapId, itemId, itemName, self.lastOpenedTreasureMap, utilities:GetInteractionTypeName(interactionType), sceneName, itemLink, self.lastOpenedBookId, texture)
 
 			-- Pop up a new notification by handing over pinData.
 			local pinData =
@@ -185,7 +194,7 @@ do
 			}
 			mining:Add(pinData, overwriteMiningState)
 		else
-			logger:Info("Invalid interaction. pinType %s, interactionType %d, sceneName %s", pinType, interactionType, sceneName)
+			logger:Info("Invalid interaction. pinType %s, interactionType %s, sceneName %s", pinType, utilities:GetInteractionTypeName(interactionType), sceneName)
 		end
 	end
 end
@@ -201,20 +210,20 @@ function LostTreasure:SetLastOpenedItemId(itemId)
 end
 
 do
-	local SLOT_UPDATED_DELAY = ZO_ONE_SECOND_IN_MILLISECONDS / 5
+	local SLOT_UPDATED_DELAY = ZO_ONE_SECOND_IN_MILLISECONDS * 0.2
 
 	local function IsInteractionDelayed(interactionType, delayInSeconds)
 		return interactionType == INTERACTION_BANK or delayInSeconds == 0
 	end
 
-	local function GetDelayInMilliseconds(delayInSeconds)
+	local function GetDelayInMilliseconds(interactionType, delayInSeconds)
 		return IsInteractionDelayed(interactionType, delayInSeconds) and SLOT_UPDATED_DELAY or utilities:SecondsToMilliseconds(delayInSeconds)
 	end
 
 	function LostTreasure:ProzessQueue(pinType, callback, interactionType)
 		local delayInSeconds = settings:GetSettingDeletionDelay(pinType)
-		local delayInMilliseconds = GetDelayInMilliseconds(delayInSeconds)
-		logger:Debug("ProzessQueue - delayInSeconds: %s, delayInMilliseconds: %s, interactionType: %d", delayInSeconds, delayInMilliseconds, interactionType)
+		local delayInMilliseconds = GetDelayInMilliseconds(interactionType, delayInSeconds)
+		logger:Debug("ProzessQueue - delayInSeconds: %s, delayInMilliseconds: %s, interactionType: %s", delayInSeconds, delayInMilliseconds, utilities:GetInteractionTypeName(interactionType))
 		utilities:RunCallbackAsync(callback, delayInMilliseconds)
 	end
 end
